@@ -45,3 +45,28 @@ A syntax specification is an object (like the one in the example) that defines w
 ** "closer" is whatever closes the sub-syntax area.  For example, a right parenthesis, bracket, quote, etc.
 ** "escaper" is the character used to escape within the sub-syntax area.  If put before an instance of the closer, that instance of the closer will not be perceived as the closer.  Similarly, the escaper can escape itself.
 ** "syntax" is a sub-syntax specification.  This may be a whole other syntax specification object or may even point to the same syntax specification, for a recursive grammar.  For example, a left and right parenthesis enclosure may point to itself as one of its own constituent enclosures... enabling, infinite recursive logical or mathematical evaluations, for example.
+
+# Roadmap
+
+In terms of lexical analysis (tokenizing textual code), the Roadmap for the ReTokenizer tool is going to be most based on scratching whatever itches may arise.  However, I am feeling the itch and eyeing some uses for turning ReTokenzer into a full blown Grammar Parser, as well.  However, I need to think about how best to do this.  
+
+Currently, my thoughts are converging around adding a "grammars" array to each syntax level, each holding a token "pattern" with associated "evaluator".  The "pattern" would be a a grammar structure pattern--a pattern of tokens.  The "evaluator" associated to each "formula" would be a function accepting the so-patterned tokens as parameters and returning a token object containing the grammar pattern's label and whatever value the function is designed to return.  The following example illustrates:
+
+    syntax:{
+        label:'math',
+        splitters:[' ','+','-','*','/','(',')']
+        grammars:[
+            {
+                label:'addition',
+                pattern:[{},'+',{}],
+                evaluator:(pattern)=>{ return {label:'addition',value:Number(pattern[0])+Number(pattern[2])}; }
+            },
+            {
+                label:'subtraction',
+                pattern:[{},'-',{}],
+                evaluator:(pattern)=>{ return {label:'subtraction',value:Number(pattern[0])-Number(pattern[2])}; }
+            }
+        ]
+    }
+
+This is not perfect.  It is incomplete.  In the example above, I use empty objects as wildcards in the pattern definitions.  This is fine except that it needs to be enhanced with more definition capability.  In the example above it would be better to allow only numeric digits, in the wildcard areas of the patterns.  We might also want to ability to specify variable names or variable names excluding keywords.  There isn't much thinking needed for this.  It's just not my priority at the moment.  I could likely add and test this capability in a couple of hours, when the need or impetus arrives.
