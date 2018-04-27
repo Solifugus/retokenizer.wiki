@@ -34,3 +34,14 @@ The example:
 	let tokens = tokenizer(code,syntax);
 	console.log( JSON.stringify(tokens,null,'  ') );
 
+# Syntax Specification
+
+A syntax specification is an object (like the one in the example) that defines what characters or terms split up tokens and what might enclose areas with optionally different syntax specifications (sub-syntaxes).  
+
+* "label" is just a name for the syntax level.
+* "splitters" is an array of characters or terms to identify.  When found in the code, these are perceived as tokens and whatever is between them are consolidated also into tokens of their own.  
+* "enclosures" specifies a sub-syntax area.  The following may be specified.  If a (sub)syntax is not specified, whatever in between the opener and closer is perceived as a single token.
+** "opener" is whatever begins the sub-syntax area.  For example, a left parenthesis, bracket, quote, etc.
+** "closer" is whatever closes the sub-syntax area.  For example, a right parenthesis, bracket, quote, etc.
+** "escaper" is the character used to escape within the sub-syntax area.  If put before an instance of the closer, that instance of the closer will not be perceived as the closer.  Similarly, the escaper can escape itself.
+** "syntax" is a sub-syntax specification.  This may be a whole other syntax specification object or may even point to the same syntax specification, for a recursive grammar.  For example, a left and right parenthesis enclosure may point to itself as one of its own constituent enclosures... enabling, infinite recursive logical or mathematical evaluations, for example.
