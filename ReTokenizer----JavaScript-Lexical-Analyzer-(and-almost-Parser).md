@@ -8,7 +8,9 @@ Only recently did I realize that it's arguably or at least almost also a Grammar
 
 # Use
 
-The package includes an "example.js" for Node.js to illustrate.  You simply pass in some code and the syntax specification to get a token structure in return.  The example looks like this:
+The package includes an "example.js" for Node.js to illustrate.  You simply pass in some code and the syntax specification to get a token structure in return.  
+
+The example:
 
 #!/usr/bin/nodejs
 
