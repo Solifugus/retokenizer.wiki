@@ -20,11 +20,13 @@ The example:
 	syntax = {
 	  label:'statement',
 	  splitters:[' ','if','then','else'],
+	  removes:[' '],
 	  enclosures:[{
 		  opener:'(', escaper:'\\', closer:')',
 		  syntax:{
 			  label:'condition',
 			  splitters:[' ','and','or','not','including','excluding','>=','>','<=','<=','<','=','+','-','*','/','%','/[0-9]+/'],
+			  removes:[' '],
 			  enclosures:[{ opener:'"', 'escape':'\\', closer:'"' }]
 		  }
 	  }]
@@ -40,6 +42,7 @@ A syntax specification is an object (like the one in the example) that defines w
 
 * "label" is just a name for the syntax level.
 * "splitters" is an array of characters or terms to identify.  When found in the code, these are perceived as tokens and whatever is between them are consolidated also into tokens of their own.  Any splitter that begins and ends with a forward slash ("/") will be interpreted as a regular expression. 
+* "removes" is an array of splitters not to keep.  It should also be in the "splitters" array (the order might be important).  These will split tokens but will not be retained as tokens themselves.
 * "enclosures" specifies a sub-syntax area.  The following may be specified.  If a (sub)syntax is not specified, whatever in between the opener and closer is perceived as a single token.
 ** "opener" is whatever begins the sub-syntax area.  For example, a left parenthesis, bracket, quote, etc.
 ** "closer" is whatever closes the sub-syntax area.  For example, a right parenthesis, bracket, quote, etc.
