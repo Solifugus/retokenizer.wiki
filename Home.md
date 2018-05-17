@@ -55,6 +55,8 @@ In terms of lexical analysis (tokenizing textual code), the Roadmap for the ReTo
 
 Currently, my thoughts are converging around adding a "grammars" array to each syntax level, each holding a token "pattern" with associated "evaluator".  The "pattern" would be a a grammar structure pattern--a pattern of tokens.  The "evaluator" associated to each "formula" would be a function accepting the so-patterned tokens as parameters and returning a token object containing the grammar pattern's label and whatever value the function is designed to return.  The following example illustrates:
 
+Perhaps if splitters are optionally objects, each with "type" and "label" attributes.  Those entered as strings would be internally converted to objects where the type is "literal" and the label is the string value itself.  Require regular expression splitters to be fully defined as an object.  I am still thinking here..
+
     syntax:{
         label:'math',
         splitters:[' ','+','-','*','/','(',')']
