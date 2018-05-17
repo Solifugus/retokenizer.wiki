@@ -24,13 +24,13 @@ The example:
 		  opener:'(', escaper:'\\', closer:')',
 		  syntax:{
 			  label:'condition',
-			  splitters:[' ','and','or','not','including','excluding','>=','>','<=','<=','<','=','+','-','*','/','%'],
+			  splitters:[' ','and','or','not','including','excluding','>=','>','<=','<=','<','=','+','-','*','/','%','/[0-9]+/'],
 			  enclosures:[{ opener:'"', 'escape':'\\', closer:'"' }]
 		  }
 	  }]
 	};
 
-	let code = "if (plan = premium) then (services = best excluding exclusives)";
+	let code = "if (plan = premium * 450) then (services = best excluding exclusives)";
 	let tokens = tokenizer(code,syntax);
 	console.log( JSON.stringify(tokens,null,'  ') );
 
@@ -39,7 +39,7 @@ The example:
 A syntax specification is an object (like the one in the example) that defines what characters or terms split up tokens and what might enclose areas with optionally different syntax specifications (sub-syntaxes).  
 
 * "label" is just a name for the syntax level.
-* "splitters" is an array of characters or terms to identify.  When found in the code, these are perceived as tokens and whatever is between them are consolidated also into tokens of their own.  
+* "splitters" is an array of characters or terms to identify.  When found in the code, these are perceived as tokens and whatever is between them are consolidated also into tokens of their own.  Any splitter that begins and ends with a forward slash ("/") will be interpreted as a regular expression. 
 * "enclosures" specifies a sub-syntax area.  The following may be specified.  If a (sub)syntax is not specified, whatever in between the opener and closer is perceived as a single token.
 ** "opener" is whatever begins the sub-syntax area.  For example, a left parenthesis, bracket, quote, etc.
 ** "closer" is whatever closes the sub-syntax area.  For example, a right parenthesis, bracket, quote, etc.
